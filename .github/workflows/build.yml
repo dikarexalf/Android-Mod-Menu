@@ -15,10 +15,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install NDK
-        run: sdkmanager "ndk;25.1.8937393" "cmake;3.22.1"
+      - name: Terima lisensi dan install NDK
+        run: |
+          SDKM=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
+          yes | $SDKM --licenses > /dev/null || true
+          $SDKM --install "ndk;25.1.8937393" "cmake;3.22.1" > /dev/null
 
       - name: Beri izin gradlew
         run: chmod +x gradlew
